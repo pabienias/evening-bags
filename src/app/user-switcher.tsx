@@ -14,9 +14,9 @@ export async function UserSwitcher() {
   const current = await getCurrentUser();
 
   return (
-    <form action={switchUser} className="flex items-center gap-2 text-sm">
-      <label htmlFor="userId">Signed in as</label>
-      <SubmitOnChange key={current?.id} id="userId" name="userId" defaultValue={current?.id} className="rounded border px-2 py-1">
+    <form action={switchUser}>
+      <label htmlFor="userId">Signed in as </label>
+      <SubmitOnChange key={current?.id} id="userId" name="userId" defaultValue={current?.id}>
         {listUsers().map((u) => (
           <option key={u.id} value={u.id}>
             {u.name} ({u.role})

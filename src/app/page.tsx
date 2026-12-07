@@ -1,5 +1,6 @@
 import { getCurrentUser } from "@/lib/auth";
 import { listShops } from "@/lib/shops";
+import styles from "./page.module.css";
 
 export default async function Home() {
   const user = await getCurrentUser();
@@ -7,15 +8,15 @@ export default async function Home() {
 
   return (
     <>
-      <h1 className="mb-6 text-2xl font-semibold">Shops</h1>
-      <ul className="divide-y rounded border">
+      <h1>Shops</h1>
+      <ul className={styles.list}>
         {listShops().map((shop) => (
-          <li key={shop.id} className="flex justify-between px-4 py-3">
+          <li key={shop.id} className={styles.item}>
             <div>
-              <p className="font-medium">{shop.name}</p>
-              <p className="text-sm opacity-70">{shop.address}</p>
+              <p className={styles.name}>{shop.name}</p>
+              <p className="muted">{shop.address}</p>
             </div>
-            <p className="text-sm opacity-70">Closes {shop.closesAt}</p>
+            <p className="muted">Closes {shop.closesAt}</p>
           </li>
         ))}
       </ul>
