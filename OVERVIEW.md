@@ -14,7 +14,7 @@ Shops publish a number of bags for the evening. Customers reserve a bag, pay at 
 - 5 to 30 bags per shop per evening.
 - About 8,000 customers in the first months.
 - Bags are published at 17:30 and most are gone within minutes.
-- In production, many customers reserve bags in the same shop at the same moment, often competing for its last few bags. The service runs on more than one server.
+- In production, many customers reserve bags in the same shop at the same moment, often competing for its last few bags.
 
 ## Out of scope
 Payments, the mobile app, an admin panel, sign-up and login. The service receives the user id and role from the existing identity provider.
@@ -36,23 +36,27 @@ Nothing else exists yet. There are no reservations and no waiting list.
 Build this feature:
 
 - A customer can see tonight's offer of each shop and reserve a bag from it.
-- When all bags of an offer are reserved, other customers can only join its waiting list.
+- When an offer is sold out, a customer can join its waiting list instead of reserving.
 - A customer can see whether they hold a bag or are waiting in the queue for one.
 - A customer can cancel a reservation. The first customer on the waiting list then takes over the bag and is notified through the Notification Gateway.
 - If nobody is waiting, the cancelled bag returns to stock and anyone can reserve it.
 
 Not part of the MVP: publishing offers, collecting bags with a pickup code, and staff confirming the collection.
 
-You don't need to fully solve many customers reserving at the same moment (see Numbers). Describe in `HANDOVER.md` how the system could handle it.
-
 The brief does not answer every question. Where it is silent, make a decision and write it down.
 
 ### Time
-We expect you to spend about 60-90 minutes. When you finish, summarise in `HANDOVER.md`:
+We expect you to spend about 60-90 minutes.
 
-- What you achieved.
-- What you left out and why.
-- What technical and product decisions you made, and your reasoning.
+### Handover
+Use `HANDOVER.md` to hand your work over to the team that will continue it. Include anything you think is relevant, for example:
+
+- What you achieved, what you left out and why.
+- Technical and product decisions you made, and your reasoning.
+- Ideas for solving the parts you did not build.
+- Architecture and infrastructure considerations for running this in production, given the numbers above.
+- Open questions you would raise with the client or the team.
+- Risks and known limitations.
 
 ### AI usage
 Use the AI tools in this environment as you would on a real project. We look at how you plan, steer and check them, not at how much code they produce. Please do not paste real personal data into prompts.
